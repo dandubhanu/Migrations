@@ -1,0 +1,13 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:slim-faststart
+    container_name: oracle-migration-test
+    ports:
+      - "1521:1521"
+    environment:
+      - ORACLE_PASSWORD=MigrationTest123
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+
+volumes:
+  oracle_data:
